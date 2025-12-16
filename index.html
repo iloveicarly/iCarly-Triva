@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>iCarly Trivia Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#eee; text-align:center; }
+    h1 { color:#ff4fd8; }
+    .question { margin:20px; }
+    .answers button { display:block; margin:10px auto; padding:10px; border:none; border-radius:8px; cursor:pointer; }
+    img { max-width:300px; border-radius:10px; margin:15px auto; }
+  </style>
+</head>
+<body>
+  <h1>iCarly Trivia Challenge</h1>
+  <div id="game"></div>
+
+  <script>
+    const questions = [
+      {
+        text: "Who is Carly's eccentric older brother?",
+        img: "https://upload.wikimedia.org/wikipedia/en/1/1a/Spencer_Shay.png",
+        answers: ["Freddie", "Spencer", "Gibby"],
+        correct: "Spencer"
+      },
+      {
+        text: "What phrase do Carly and Sam shout in their webshow?",
+        img: "https://upload.wikimedia.org/wikipedia/en/0/0d/ICarly_logo.png",
+        answers: ["Random Dancing!", "Let’s Cook!", "Booyah!"],
+        correct: "Random Dancing!"
+      },
+      {
+        text: "Who is the tech genius behind iCarly?",
+        img: "https://upload.wikimedia.org/wikipedia/en/3/3f/Freddie_Benson.png",
+        answers: ["Sam", "Freddie", "Lewbert"],
+        correct: "Freddie"
+      }
+    ];
+
+    let current = 0;
+    function showQuestion(){
+      const q = questions[current];
+      const game = document.getElementById("game");
+      game.innerHTML = `
+        <div class="question">
+          <h2>${q.text}</h2>
+          <img src="${q.img}" alt="Trivia image">
+          <div class="answers">
+            ${q.answers.map(a=>`<button onclick="checkAnswer('${a}')">${a}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkAnswer(ans){
+      const q = questions[current];
+      if(ans === q.correct){
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong! The answer was " + q.correct);
+      }
+      current++;
+      if(current < questions.length){
+        showQuestion();
+      } else {
+        document.getElementById("game").innerHTML = "<h2>Game Over! Thanks for playing 🎉</h2>";
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
